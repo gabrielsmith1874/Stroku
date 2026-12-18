@@ -18,6 +18,10 @@ const englishTable = (locale.match(/function LocaleStringsEnglish\(\) as object(
 const failures = [];
 
 const requiredMainPatterns = [
+    // Stremio marks unsaved but watched titles removed:true,temp:true.
+    // Saved membership and watch history must be classified independently.
+    ['Library keeps temporary items out of saved row', /sub RebuildLibraryCatalogItemsFromMap\(\)[\s\S]*?if not removed and not temp\s+m\.libraryItems\.Push\(LibraryCatalogItem\(libraryItem\)\)\s+end if/],
+    ['Library imports temporary watch activity without admitting permanently removed items', /if not removed and not temp\s+m\.libraryItems\.Push\(LibraryCatalogItem\(libraryItem\)\)\s+end if\s+if \(not removed or temp\) and HasWatchedActivity\(libraryItem\)\s+m\.watchedItems\.Push\(LibraryCatalogItem\(libraryItem\)\)\s+end if/],
     ['Addons Installed filter action', /AddonChip\(TrText\("addons\.filter\.installed"\),\s*"addonFilterInstalled"/],
     ['Addons All filter action', /AddonChip\(TrText\("addons\.filter\.all"\),\s*"addonFilterAll"/],
     ['Remote Stremio add-on collection request', /https:\/\/api\.strem\.io\/addonscollection\.json/],

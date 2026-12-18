@@ -4044,16 +4044,14 @@ sub RebuildLibraryCatalogItemsFromMap()
         libraryItem = m.libraryById[id]
         removed = false
         if libraryItem.DoesExist("removed") then removed = libraryItem.removed
-        if not removed
-            catalogItem = LibraryCatalogItem(libraryItem)
-            temp = false
-            if libraryItem.DoesExist("temp") then temp = libraryItem.temp
-            if not temp
-                m.libraryItems.Push(catalogItem)
-            end if
-            if HasWatchedActivity(libraryItem)
-                m.watchedItems.Push(catalogItem)
-            end if
+        temp = false
+        if libraryItem.DoesExist("temp") then temp = libraryItem.temp
+
+        if not removed and not temp
+            m.libraryItems.Push(LibraryCatalogItem(libraryItem))
+        end if
+        if (not removed or temp) and HasWatchedActivity(libraryItem)
+            m.watchedItems.Push(LibraryCatalogItem(libraryItem))
         end if
     end for
 
